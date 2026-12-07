@@ -1,0 +1,45 @@
+name: VV1 synthetic experiment
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/**', '.github/workflows/synthetic.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [pilot, expanded]
+        default: pilot
+        description: Series size
+      seed:
+        type: string
+        default: '20261207'
+        description: Integer random seed
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODE: ${{ inputs.mode || 'pilot' }}
+      SEED: ${{ inputs.seed || '20261207' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and reproduce
+        run: |
+          python experiments/sim.py --mode "$MODE" --seed "$SEED" --out results
+          python experiments/sim.py --mode "$MODE" --seed "$SEED" --out replay
+          diff -r results replay
+          (cd results && sha256sum -c SHA256SUMS)
+          cat results/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VV1-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,7 @@
+profile,level,gap,node,edge
+L1-node-00,1,node,0.09479,0.37555
+L1-edge-00,1,edge,0.37555,0.09479
+L2-node-00,2,node,0.32236,0.6042
+L2-edge-00,2,edge,0.6042,0.32236
+L3-node-00,3,node,0.63741,0.93621
+L3-edge-00,3,edge,0.93621,0.63741

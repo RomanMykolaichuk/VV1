@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "mode": "pilot",
+  "seed": 20261207,
+  "profiles": 6,
+  "trajectories": 36,
+  "repeats": 2,
+  "commit": null,
+  "python": "3.12.16",
+  "model": "two-state-null-v1",
+  "transfer_allowed": false,
+  "sdns": null,
+  "script_sha256": "d32a995e41e86de749b381bad9b2bc94002b6a582d6506db6b2dd7c33280396b"
+}
